@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bio-Adaptive Smart Air</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <nav>
+    <button class="tab" onclick="showTab('home')">Home</button>
+    <button class="tab" onclick="showTab('controls')">Controls</button>
+    <button class="tab" onclick="showTab('graphs')">Graphs</button>
+    <button class="tab" onclick="showTab('alerts')">Alerts</button>
+  </nav>
+  <section id="home" class="tabContent active">
+    <h2>Bio-Adaptive Smart Air</h2>
+    <div class="circle moderate">Moderate</div>
+    <div class="stats">
+      <p>PM2.5: <span id="pm">68</span></p>
+      <p>VOC: <span id="voc">210</span></p>
+      <p>Temp: <span id="temp">28.4°C</span></p>
+      <p>Light: <span id="light">432</span> lux</p>
+      <p>Battery: <span id="battery">95</span>%</p>
+    </div>
+  </section>
+  <section id="controls" class="tabContent">
+    <h2>Controls</h2>
+    <div class="switches">
+      <label><input type="checkbox" checked> Pump</label>
+      <label><input type="checkbox" checked> Fan</label>
+    </div>
+    <button onclick="showAlert('Eco Mode Enabled')">Eco Mode</button>
+    <button onclick="showAlert('Boost Mode Activated')">Boost Mode</button>
+    <button onclick="showAlert('Smart Mode Enabled')">Smart Mode</button>
+  </section>
+  <section id="graphs" class="tabContent">
+    <h2>Graphs</h2>
+    <canvas id="chart"></canvas>
+  </section>
+  <section id="alerts" class="tabContent">
+    <h2>Alerts</h2>
+    <div class="alert red">High PM2.5 detected</div>
+    <div class="alert green">Battery good (95%)</div>
+  </section>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
